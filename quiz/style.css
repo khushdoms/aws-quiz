@@ -1,0 +1,130 @@
+body {
+	font-family: Arial, Helvetica, sans-serif;
+	background: #f7f7fb;
+	color: #222;
+	margin: 0;
+	padding: 0;
+}
+.container {
+	max-width: 900px;
+	margin: 24px auto;
+	background: #fff;
+	padding: 24px;
+	border-radius: 8px;
+	box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+.header {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	margin-bottom: 12px;
+}
+.question {
+	font-size: 19px;
+	line-height: 26.5px;
+    letter-spacing: 0.8px;
+	margin: 12px 0 18px 0;
+}
+.question .q-para {
+	margin: 0 0 12px 0;
+}
+.options ul {
+	list-style: none;
+	padding-left: 0;
+	margin: 0;
+}
+.option {
+	margin-bottom: 12px;
+	padding: 12px;
+	border: 1px solid #e3e3e8;
+	border-radius: 6px;
+	background: #fafafd;
+}
+.option input {
+	margin-right: 8px;
+}
+.opt-text {
+	white-space: pre-wrap;
+}
+.notice {
+	margin-bottom: 8px;
+	color: #7a7a85;
+	font-size: 14px;
+}
+.actions {
+	margin-top: 16px;
+}
+button {
+	background: #6c5ce7;
+	color: white;
+	border: none;
+	border-radius: 6px;
+	padding: 10px 16px;
+	font-size: 15px;
+	cursor: pointer;
+}
+button:hover {
+	background: #5849d6;
+}
+.feedback {
+	margin-top: 16px;
+	padding: 12px;
+	border-radius: 6px;
+}
+.feedback.ok {
+	background: #e7f7ef;
+	color: #127a45;
+	border: 1px solid #bde6cf;
+}
+.feedback.err {
+	background: #fdeeee;
+	color: #9a2727;
+	border: 1px solid #f4caca;
+}
+.form-error {
+	background: #fdeeee;
+	color: #9a2727;
+	border: 1px solid #f4caca;
+	padding: 10px 12px;
+	border-radius: 6px;
+	margin-bottom: 10px;
+}
+.solution {
+	margin-top: 10px;
+}
+.solution-item {
+	padding: 12px;
+	border-left: 4px solid #6c5ce7;
+	background: #f6f5ff;
+	margin-bottom: 12px;
+}
+.solution-text {
+	white-space: pre-wrap;
+}
+.solution-expl, .overall-expl {
+	margin-top: 8px;
+	color: #333;
+	white-space: pre-wrap;
+}
+.results {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 10px;
+	margin-bottom: 16px;
+}
+.result-item {
+	background: #fafafd;
+	border: 1px solid #e3e3e8;
+	border-radius: 6px;
+	padding: 12px;
+}
+.result-item.correct {
+	border-left: 4px solid #2ecc71;
+}
+.result-item.wrong {
+	border-left: 4px solid #e74c3c;
+}
+.result-item.percent {
+	border-left: 4px solid #6c5ce7;
+}
+
