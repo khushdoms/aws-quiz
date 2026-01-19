@@ -387,6 +387,12 @@ E. Use Amazon Managed Workflows for Apache Airflow (Amazon MWAA) to orchestrate 
 Suggested Answer: AB 🗳️
 
 => 
+Requirement:
+1. Orchestrate a series of Athena queries
+2. Runs every day
+3. Each query can run longer than 15 minutes
+4. MOST cost-effective solution
+
 1. Lambda + start_query_execution
   - Lambda triggers Athena queries (async)
 
@@ -539,6 +545,18 @@ D. Use Graviton instances for core nodes and task nodes.
 E. Use Spot Instances for all primary nodes.
 
 Suggested Answer: BD 🗳️
+
+=>
+Workload type: 
+- Long-running Apache Spark jobs
+- Provisioned Amazon EMR cluster
+
+Key requirements
+- High reliability
+- Cost-optimized
+- Best practices
+- Maintain current performance
+
 - Amazon S3 as a persistent data store
     - high reliability + cost-optimized
 - Graviton
@@ -592,6 +610,17 @@ E. Modify the IAM role that grants access to AWS glue to grant access to all S3 
 Suggested Answer: AB 🗳️
 
 => 
+Context
+- Amazon QuickSight dashboard
+- Data processed by AWS Glue jobs
+- Data stored in a single Amazon S3 bucket
+- New data added daily
+Problem
+- Dashboard queries are getting slower over time
+- Root cause identified: long-running AWS Glue jobs
+Goal
+- Improve AWS Glue job performance
+
 To improve Glue job performance as data grows:
   ✔ Partition the data
   ✔ Add more compute resources
@@ -674,6 +703,17 @@ E. Update the network ACL of the private subnet to include a self-referencing ru
 Suggested Answer: CD 🗳️
 
 =>
+Context:
+- Amazon RDS DB instance
+- RDS is in a private subnet
+- AWS Lambda function uses default settings
+- Lambda performs INSERT / UPDATE / DELETE operations
+
+Requirement:
+- Lambda must connect to RDS privately
+- No public internet
+- Least operational overhead
+
 - Configure Lambda to run in the same subnet - To access a private RDS instance Lambda must be placed inside the same VPC/subnet
 - Security Group Rules (Option D): two resources to talk to each other, the firewall (Security Group) must allow the traffic.
 
@@ -766,6 +806,20 @@ E. Use the Amazon EMR S3DistCP utility to combine smaller objects in the S3 buck
 Suggested Answer: AC 🗳️
 
 => 
+Context
+- Amazon Athena queries
+- Data stored in Amazon S3
+- Metadata managed by AWS Glue Data Catalog
+
+Problem :
+Athena query planning time is slow
+Cause identified: large number of partitions in the S3 bucket
+
+Requirement :
+Resolve the performance bottleneck
+Specifically reduce Athena query planning time
+Choose 2 solution
+
 1. AWS Glue Partition Index + Partition Filtering
   - skip unnecessary partition metadata lookups
   - Direct fix for partition explosion bottleneck
@@ -4696,6 +4750,27 @@ D. Create a KMS key and configure a snapshot copy grant in the destination AWS R
 E. Convert the cluster to a Multi-AZ deployment.
 
 Suggested Answer: BD 🗳️
+
+=>
+What the company has :--
+- An Amazon Redshift cluster
+- Encrypted using AWS KMS
+- Wants cross-Region snapshots for disaster recovery
+- Must do this using the AWS CLI
+
+Flow is like 
+1. In destination Region
+Create a KMS key
+Create a snapshot copy grant using that KMS key
+option D. Create a KMS key and configure a snapshot copy grant in the destination AWS Region.
+
+2. In source Region
+Enable snapshot copy
+Specify the snapshot copy grant created in the destination Region
+Option B. In the source AWS Region, enable snapshot copying. Specify the name of the snapshot copy grant that is created in the destination AWS Region.
+
+❌ Option A. Create a KMS key and configure a snapshot copy grant in the source AWS Region. 
+
 
 ==================================================
 

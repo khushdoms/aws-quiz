@@ -544,7 +544,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": "1. Lambda + start_query_execution\n  - Lambda triggers Athena queries (async)\n\n2. Step Functions + Wait + get_query_execution\n  - Step Functions can wait minutes to hours at a low cost\n  - Can periodically poll Athena for query status\n\n❌ Glue Python shell + start_query_execution\n    - Glue jobs keep computing while waiting - cost is high ( step functions )\n❌ Glue Python shell + sleep timer - Higher cost than Step Functions\n❌ MWAA + AWS Batch - Expensive"
+        "overall_explanation": "Requirement:\n1. Orchestrate a series of Athena queries\n2. Runs every day\n3. Each query can run longer than 15 minutes\n4. MOST cost-effective solution\n\n1. Lambda + start_query_execution\n  - Lambda triggers Athena queries (async)\n\n2. Step Functions + Wait + get_query_execution\n  - Step Functions can wait minutes to hours at a low cost\n  - Can periodically poll Athena for query status\n\n❌ Glue Python shell + start_query_execution\n    - Glue jobs keep computing while waiting - cost is high ( step functions )\n❌ Glue Python shell + sleep timer - Higher cost than Step Functions\n❌ MWAA + AWS Batch - Expensive"
     },
     {
         "title": "Question 20",
@@ -745,7 +745,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": "- Amazon S3 as a persistent data store\n    - high reliability + cost-optimized\n- Graviton\n    AWS Graviton (ARM-based) instances provide:\n      - Higher performance-per-dollar than x86\n      - Better energy efficiency\n      - Supported by Spark via EMR (no code changes usually)\n      - Cost-effective\n\n❌ HDFS as persistent store\n    - Lower reliability than S3\n❌ x86 instances\n    - High cost than Graviton\n❌ Spot Instances for primary nodes\n    - Low cost but Lower reliability"
+        "overall_explanation": "Workload type:\n- Long-running Apache Spark jobs\n- Provisioned Amazon EMR cluster\n\nKey requirements\n- High reliability\n- Cost-optimized\n- Best practices\n- Maintain current performance\n\n- Amazon S3 as a persistent data store\n    - high reliability + cost-optimized\n- Graviton\n    AWS Graviton (ARM-based) instances provide:\n      - Higher performance-per-dollar than x86\n      - Better energy efficiency\n      - Supported by Spark via EMR (no code changes usually)\n      - Cost-effective\n\n❌ HDFS as persistent store\n    - Lower reliability than S3\n❌ x86 instances\n    - High cost than Graviton\n❌ Spot Instances for primary nodes\n    - Low cost but Lower reliability"
     },
     {
         "title": "Question 27",
@@ -806,7 +806,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": "To improve Glue job performance as data grows:\n  ✔ Partition the data\n  ✔ Add more compute resources\n\n❌ Convert schema to DynamicFrame - not speed up\n❌ Reduce schedule frequency - does not make them faster\n❌ Modify IAM role - Irrelevant"
+        "overall_explanation": "Context\n- Amazon QuickSight dashboard\n- Data processed by AWS Glue jobs\n- Data stored in a single Amazon S3 bucket\n- New data added daily\nProblem\n- Dashboard queries are getting slower over time\n- Root cause identified: long-running AWS Glue jobs\nGoal\n- Improve AWS Glue job performance\n\nTo improve Glue job performance as data grows:\n  ✔ Partition the data\n  ✔ Add more compute resources\n\n❌ Convert schema to DynamicFrame - not speed up\n❌ Reduce schedule frequency - does not make them faster\n❌ Modify IAM role - Irrelevant"
     },
     {
         "title": "Question 29",
@@ -928,7 +928,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": "- Configure Lambda to run in the same subnet - To access a private RDS instance Lambda must be placed inside the same VPC\/subnet\n- Security Group Rules (Option D): two resources to talk to each other, the firewall (Security Group) must allow the traffic.\n\n❌ Public Access - violates the requirement to connect privately\n❌ Lambda Invocations Rule\n      - Security groups control traffic at the network level\n      - But cannot grant access based on the \"invocation\"\n❌ Network ACLs\n      - Network ACLs are stateless and operate at the subnet boundary using IP ranges.\n      - do not support self-referencing rule based on Security Groups"
+        "overall_explanation": "Context:\n- Amazon RDS DB instance\n- RDS is in a private subnet\n- AWS Lambda function uses default settings\n- Lambda performs INSERT \/ UPDATE \/ DELETE operations\n\nRequirement:\n- Lambda must connect to RDS privately\n- No public internet\n- Least operational overhead\n\n- Configure Lambda to run in the same subnet - To access a private RDS instance Lambda must be placed inside the same VPC\/subnet\n- Security Group Rules (Option D): two resources to talk to each other, the firewall (Security Group) must allow the traffic.\n\n❌ Public Access - violates the requirement to connect privately\n❌ Lambda Invocations Rule\n      - Security groups control traffic at the network level\n      - But cannot grant access based on the \"invocation\"\n❌ Network ACLs\n      - Network ACLs are stateless and operate at the subnet boundary using IP ranges.\n      - do not support self-referencing rule based on Security Groups"
     },
     {
         "title": "Question 33",
@@ -1045,7 +1045,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": "1. AWS Glue Partition Index + Partition Filtering\n  - skip unnecessary partition metadata lookups\n  - Direct fix for partition explosion bottleneck\n2. Athena Partition Projection\n  - No need to store partition in glue data Catalog\n  - partition on fly based on s3 bucket prefix\n  - Best solution to avoid partition metadata scaling issues"
+        "overall_explanation": "Context\n- Amazon Athena queries\n- Data stored in Amazon S3\n- Metadata managed by AWS Glue Data Catalog\n\nProblem :\nAthena query planning time is slow\nCause identified: large number of partitions in the S3 bucket\n\nRequirement :\nResolve the performance bottleneck\nSpecifically reduce Athena query planning time\nChoose 2 solution\n\n1. AWS Glue Partition Index + Partition Filtering\n  - skip unnecessary partition metadata lookups\n  - Direct fix for partition explosion bottleneck\n2. Athena Partition Projection\n  - No need to store partition in glue data Catalog\n  - partition on fly based on s3 bucket prefix\n  - Best solution to avoid partition metadata scaling issues"
     },
     {
         "title": "Question 37",
@@ -6014,7 +6014,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "What the company has :--\n- An Amazon Redshift cluster\n- Encrypted using AWS KMS\n- Wants cross-Region snapshots for disaster recovery\n- Must do this using the AWS CLI\n\nFlow is like\n1. In destination Region\nCreate a KMS key\nCreate a snapshot copy grant using that KMS key\noption D. Create a KMS key and configure a snapshot copy grant in the destination AWS Region.\n\n2. In source Region\nEnable snapshot copy\nSpecify the snapshot copy grant created in the destination Region\nOption B. In the source AWS Region, enable snapshot copying. Specify the name of the snapshot copy grant that is created in the destination AWS Region.\n\n❌ Option A. Create a KMS key and configure a snapshot copy grant in the source AWS Region."
     },
     {
         "title": "Question 210",
@@ -7208,7 +7208,7 @@
         "options": [
             {
                 "text": "Use AWS Glue Data Catalog to generate column-level statistics for the Iceberg tables on a schedule.",
-                "is_correct": false,
+                "is_correct": true,
                 "explanation": ""
             },
             {
@@ -7223,7 +7223,7 @@
             },
             {
                 "text": "Use AWS Glue Data Catalog to enable copy-on-write for the Iceberg tables.",
-                "is_correct": true,
+                "is_correct": false,
                 "explanation": ""
             },
             {
@@ -7233,6 +7233,6 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "✅ Use AWS Glue Data Catalog to generate column-level statistics for the Iceberg tables on a schedule.\nColumn-level statistics\n- Skip unnecessary files during queries\n\n✅ Use AWS Glue Data Catalog to automatically compact the Iceberg tables."
     }
 ]

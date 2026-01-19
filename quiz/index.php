@@ -59,6 +59,9 @@ if (!isset($_SESSION['idx'])) {
 	if (!isset($_SESSION['random_meta'])) {
 		$_SESSION['random_meta'] = null; // ['total'=>int, 'count'=>int]
 	}
+	if (!isset($_SESSION['mode'])) {
+		$_SESSION['mode'] = null; // 'range' | 'random' | 'multi'
+	}
 }
 
 $totalQuestions = count($questions);
@@ -137,6 +140,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		$_SESSION['window_sequence'] = null;
 		$_SESSION['sequence_cursor'] = null;
 		$_SESSION['random_meta'] = null;
+		$_SESSION['mode'] = null;
 		header('Location: ' . $_SERVER['PHP_SELF']);
 		exit;
 	} elseif ($action === 'set_chunk') {
@@ -152,6 +156,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		$_SESSION['window_sequence'] = null;
 		$_SESSION['sequence_cursor'] = null;
 		$_SESSION['random_meta'] = null;
+		$_SESSION['mode'] = 'range';
 		header('Location: ' . $_SERVER['PHP_SELF']);
 		exit;
 	} elseif ($action === 'select_range') {
@@ -172,6 +177,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		$_SESSION['window_sequence'] = null;
 		$_SESSION['sequence_cursor'] = null;
 		$_SESSION['random_meta'] = null;
+		$_SESSION['mode'] = 'range';
 	} elseif ($action === 'random_select') {
 		$total = isset($_POST['random_total']) ? (int)$_POST['random_total'] : 0;
 		$count = isset($_POST['random_count']) ? (int)$_POST['random_count'] : 0;
@@ -192,6 +198,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		$_SESSION['window_start'] = null;
 		$_SESSION['window_end'] = null;
 		$_SESSION['random_meta'] = ['total' => $total, 'count' => $count];
+		$_SESSION['mode'] = 'random';
+	} elseif ($action === 'start_multi') {
+		// Build a sequence of all multi-select questions
+		$seq = [];
+		for ($i = 0; $i < $totalQuestions; $i++) {
+			if (!empty($questions[$i]['multi'])) {
+				$seq[] = $i;
+			}
+		}
+		if (empty($seq)) {
+			$_SESSION['errors']['home'] = 'No multi-select questions found.';
+			header('Location: ' . $_SERVER['PHP_SELF']);
+			exit;
+		}
+		$_SESSION['window_sequence'] = array_values($seq);
+		$_SESSION['sequence_cursor'] = 0;
+		$_SESSION['idx'] = $_SESSION['window_sequence'][0];
+		$_SESSION['answers'] = [];
+		$_SESSION['errors'] = [];
+		$_SESSION['window_start'] = null;
+		$_SESSION['window_end'] = null;
+		$_SESSION['random_meta'] = ['total' => count($seq), 'count' => count($seq)];
+		$_SESSION['mode'] = 'multi';
     }
     if ($action === 'submit') {
         $idx = (int)($_POST['idx'] ?? 0);
@@ -268,6 +297,7 @@ $sequence = $_SESSION['window_sequence'] ?? null;
 $sequenceCursor = $_SESSION['sequence_cursor'] ?? null;
 $randomMeta = $_SESSION['random_meta'] ?? null;
 $inRandom = (is_array($sequence) && $sequenceCursor !== null);
+$mode = $_SESSION['mode'] ?? null;
 $hasWindow = ($windowStart !== null && $windowEnd !== null) || $inRandom;
 $effectiveTotal = $inRandom
 	? (is_array($sequence) ? count($sequence) : 0)
@@ -334,6 +364,20 @@ if (!$hasWindow) {
 			</label>
 			<button type="submit" name="action" value="random_select" style="margin-left:8px;">Start</button>
 		</form>
+		<hr style="margin:18px 0;">
+		<h3>Multi-select Only</h3>
+		<?php
+			$multiCount = 0;
+			for ($i = 0; $i < $totalQuestions; $i++) {
+				if (!empty($questions[$i]['multi'])) $multiCount++;
+			}
+		?>
+		<p style="margin:0 0 8px;">Start an exam containing only questions with multiple correct answers (<?php echo (int)$multiCount; ?> available).</p>
+		<form method="post" class="actions">
+			<button type="submit" name="action" value="start_multi" <?php echo $multiCount === 0 ? 'disabled' : ''; ?>>
+				Start Multi-select Exam (<?php echo (int)$multiCount; ?>)
+			</button>
+		</form>
 		</div>
 	</div>
 </body>
@@ -385,8 +429,10 @@ if ($finished) {
         <div class="header">
             <div><strong>Quiz</strong></div>
 			<div>
-				<?php if ($inRandom): ?>
+				<?php if ($mode === 'random' && $inRandom): ?>
 					Random <?php echo (int)($randomMeta['count'] ?? $totalWindow); ?> from first <?php echo (int)($randomMeta['total'] ?? 0); ?>
+				<?php elseif ($mode === 'multi' && $inRandom): ?>
+					Multi-select only (<?php echo (int)$totalWindow; ?>)
 				<?php else: ?>
 					Questions <?php echo (int)($windowStart + 1); ?>-<?php echo (int)$windowEnd; ?>
 				<?php endif; ?>
