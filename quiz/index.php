@@ -560,8 +560,8 @@ $serverError = $_SESSION['errors'][$idx] ?? '';
                 <?php endforeach; ?>
                 <?php if (!empty($q['overall_explanation'])): ?>
                     <div class="overall-expl">
-                        <em>Overall:</em><br>
-                        <?php echo nl2br(htmlspecialchars($q['overall_explanation'])); ?>
+                        <strong>Overall:</strong><br>
+                        <?php echo (htmlspecialchars($q['overall_explanation'])); ?>
                     </div>
                 <?php endif; ?>
             </div>

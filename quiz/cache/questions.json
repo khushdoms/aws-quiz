@@ -25,7 +25,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "An S3 VPC Gateway Endpoint only works if the \"route tables\" used by the subnet have a route entry that directs S3 traffic (com.amazonaws.<region>.s3) to the endpoint."
     },
     {
         "title": "Question 2",
@@ -53,7 +53,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Lake Formation supports row-level security (RLS) out of the box.\\\nWorks directly with S3, Glue, Athena, etc.\nNo need to copy data, make multiple tables, or maintain complex IAM setups.\nGovernance team can easily manage country-based access rules.\nThis gives least operational effort + correct access control."
     },
     {
         "title": "Question 3",
@@ -81,7 +81,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "AWS Data Exchange is designed specifically to:\n  - Provide third-party datasets\n  - Allow easy integration via APIs\n  - Require minimal setup\n  - Avoid custom data movement pipelines"
     },
     {
         "title": "Question 4",
@@ -114,7 +114,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "Amazon S3 + Athena\nS3 = scalable storage for domain-based datasets\nAthena = serverless analytics directly on S3 data\n→ Common pattern for data mesh architectures\nLake Formation\nHandles:\n✔ centralized governance\n✔ permissions & fine-grained access control\n✔ integration with AWS Glue catalogs\n→ Exactly required for a data mesh"
     },
     {
         "title": "Question 5",
@@ -142,7 +142,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Lambda layers are designed for shared libraries\/code.\nUpdating a layer automatically updates all functions that use it."
     },
     {
         "title": "Question 6",
@@ -170,7 +170,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Glue Workflows allow you to orchestrate multiple Glue components such as:\nCrawlers (for SQL Server)\nETL Jobs (extract → transform → load)"
     },
     {
         "title": "Question 7",
@@ -198,7 +198,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "The Redshift Data API:\nAllows applications to run SQL queries over HTTPS\nDoes not require managing database drivers\nWorks well with serverless and web apps"
     },
     {
         "title": "Question 8",
@@ -226,7 +226,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Athena Workgroups:\n- Athena Workgroups help you organize users, teams, or applications.\n- They control who can run queries and track query costs.\n- They integrate with IAM, CloudWatch, and SNS.\n- Each workgroup can have its own:\n  - Query history\n  - Data scan limits (to control cost)\n  - IAM access rules\n  - Encryption settings"
     },
     {
         "title": "Question 9",
@@ -254,7 +254,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "FLEX execution class = lower cost (up to ~70% cheaper than STANDARD)"
     },
     {
         "title": "Question 10",
@@ -310,7 +310,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Parquet : columnar → Athena reads only the requested columns, not entire rows.\nSnappy compression : Efficient for analytics workloads, splittable"
     },
     {
         "title": "Question 12",
@@ -338,7 +338,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "- Kinesis Data Streams → Apache Flink : Flink provides true real-time stream processing\n- Apache Flink → Amazon Timestream\n    time-series database designed for IoT and sensor workloads with\n    (fast writes, fast queries, low latency)\n- Timestream → Grafana Dashboard\n    - near real-time visualization"
     },
     {
         "title": "Question 13",
@@ -366,7 +366,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "- 1st avoid full AmazonS3FullAccess policy so A and C not possible\n- No need for DPUs"
     },
     {
         "title": "Question 14",
@@ -394,7 +394,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "- Second Lambda Function is not practical solution So remove A and D\n- Amazon Redshift Data API + SQS ( not for Event trigger API )\n- so Answer is Redshift Load Complete → EventBridge Event → Lambda → DynamoDB"
     },
     {
         "title": "Question 15",
@@ -422,7 +422,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "AWS DataSync :\n  - Large-scale data transfers ( On premises to AWS like s3 )\n  - Multiple file formats\n  ❌ AWS Glue - ETL\/transformations - Not for transfer\n  ❌ AWS Direct Connect - Physical connection (On premises to AWS)\n  ❌ Amazon S3 Transfer Acceleration - Acceleration of S3 speed"
     },
     {
         "title": "Question 16",
@@ -450,7 +450,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "AWS Database Migration Service (AWS DMS) :\n    - Database-to-database migrations , Low downtime migrations , Cost-effective"
     },
     {
         "title": "Question 17",
@@ -483,7 +483,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "- Glue trigger to Run ETL jobs Every Hour\n    - Glue have Features of scheduling ETL jobs\n- Glue connections → simplified data source integration\n    - Glue supports native connectors ( Amazon RDS (via JDBC), MongoDB (via MongoDB connection) )\n❌ AWS Glue DataBrew - Used for data cleaning and transformations\n❌ AWS Lambda - Used for trigger not for scheduling\n❌ Redshift Data API - Unnecessary complex"
     },
     {
         "title": "Question 18",
@@ -511,7 +511,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "concurrency  - Allows multiple process to run same time\n- To fix that Queue level is solution"
     },
     {
         "title": "Question 19",
@@ -544,7 +544,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "1. Lambda + start_query_execution\n  - Lambda triggers Athena queries (async)\n\n2. Step Functions + Wait + get_query_execution\n  - Step Functions can wait minutes to hours at a low cost\n  - Can periodically poll Athena for query status\n\n❌ Glue Python shell + start_query_execution\n    - Glue jobs keep computing while waiting - cost is high ( step functions )\n❌ Glue Python shell + sleep timer - Higher cost than Step Functions\n❌ MWAA + AWS Batch - Expensive"
     },
     {
         "title": "Question 20",
@@ -572,7 +572,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Amazon EMR\n  - Can process petabytes of data in seconds\n  - HBase, Spark, Pig, Oozie, Flink without coding ( serverless )\n\n❌ AWS Glue\n    - Only supports ETL tools like Spark (serverless), but no Pig, Oozie, HBase, or Flink\n    - Not suited for petabyte-scale"
     },
     {
         "title": "Question 21",
@@ -600,7 +600,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "- AWS Glue Studio provides a built-in Detect PII transform, so no custom code needed.\n  - same Glue job for Obfuscation ( Data Masking )\n  - Step Functions provides lightweight orchestration for the ingestion pipeline."
     },
     {
         "title": "Question 22",
@@ -628,7 +628,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "AWS Glue workflows provide:\n    ✔ Native orchestration for ETL pipelines\n    ✔ Built-in support for Glue jobs, crawlers, triggers\n    ✔ Minimal operational overhead (fully managed, serverless)\n    ✔ No need to manage clusters, schedulers, or orchestration engines\n\n❌ AWS Step Functions tasks\n    - Can orchestrate pipelines, but manual integration, IAM setup, retry logic, etc.\n❌ AWS Lambda functions :\n    - Not for automation need trigger\n❌ Amazon MWAA (Managed Airflow)\n    - Powerful but High operational overhead (managing DAGs, environment, patching)"
     },
     {
         "title": "Question 23",
@@ -745,7 +745,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "- Amazon S3 as a persistent data store\n    - high reliability + cost-optimized\n- Graviton\n    AWS Graviton (ARM-based) instances provide:\n      - Higher performance-per-dollar than x86\n      - Better energy efficiency\n      - Supported by Spark via EMR (no code changes usually)\n      - Cost-effective\n\n❌ HDFS as persistent store\n    - Lower reliability than S3\n❌ x86 instances\n    - High cost than Graviton\n❌ Spot Instances for primary nodes\n    - Low cost but Lower reliability"
     },
     {
         "title": "Question 27",
@@ -773,7 +773,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "For near real-time analytics with minimal ops, use:\nKinesis Data Streams → Redshift Streaming Ingestion → Materialized Views (Auto Refresh)"
     },
     {
         "title": "Question 28",
@@ -806,7 +806,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "To improve Glue job performance as data grows:\n  ✔ Partition the data\n  ✔ Add more compute resources\n\n❌ Convert schema to DynamicFrame - not speed up\n❌ Reduce schedule frequency - does not make them faster\n❌ Modify IAM role - Irrelevant"
     },
     {
         "title": "Question 29",
@@ -862,7 +862,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "For S3 data lake migration + deduplication with minimum effort and overhead, Glue’s FindMatches ML transform is the best choice."
     },
     {
         "title": "Question 31",
@@ -895,7 +895,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "- columnar storage - Common best practice for Spectrum + Athena\n- Partitioning based on common query filters - Redshift Spectrum reads only relevant partitions\n\n❌ Gzip compress to 1–5 GB - not splittable"
     },
     {
         "title": "Question 32",
@@ -928,7 +928,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "- Configure Lambda to run in the same subnet - To access a private RDS instance Lambda must be placed inside the same VPC\/subnet\n- Security Group Rules (Option D): two resources to talk to each other, the firewall (Security Group) must allow the traffic.\n\n❌ Public Access - violates the requirement to connect privately\n❌ Lambda Invocations Rule\n      - Security groups control traffic at the network level\n      - But cannot grant access based on the \"invocation\"\n❌ Network ACLs\n      - Network ACLs are stateless and operate at the subnet boundary using IP ranges.\n      - do not support self-referencing rule based on Security Groups"
     },
     {
         "title": "Question 33",
@@ -956,7 +956,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "To stream CloudWatch Logs from the production account → security account using Kinesis Data Streams\n1. Create the Kinesis stream in the destination (security account)\n2. Create an IAM role in the destination account\n3. Create the \"subscription filter\" in the source\n  - CloudWatch Logs sends data to the destination stream through the IAM role"
     },
     {
         "title": "Question 34",
@@ -1012,7 +1012,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Open-source transactional data lake formats\nsupport :\n    - Merge-on-write (MoW) and copy-on-write (CoW)\n    - Efficient CDC ingestion from full snapshots\n    - Scales for tens of terabytes cost-effectively\n\n❌ Lambda diff between snapshots - Not feasible for large files\n❌ RDS + AWS DMS - not for tens of TB daily load\n❌ Aurora Serverless + AWS DMS - Expensive"
     },
     {
         "title": "Question 36",
@@ -1045,7 +1045,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "1. AWS Glue Partition Index + Partition Filtering\n  - skip unnecessary partition metadata lookups\n  - Direct fix for partition explosion bottleneck\n2. Athena Partition Projection\n  - No need to store partition in glue data Catalog\n  - partition on fly based on s3 bucket prefix\n  - Best solution to avoid partition metadata scaling issues"
     },
     {
         "title": "Question 37",
@@ -1073,7 +1073,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "- For real-time streaming + time windows + fault tolerance + low ops:"
     },
     {
         "title": "Question 38",
@@ -1101,7 +1101,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "To upgrade gp2 → gp3 with no data loss and minimal effort,"
     },
     {
         "title": "Question 39",
@@ -1185,7 +1185,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "For cost-efficient Athena analytics where only a few columns are queried, columnar formats win, and Parquet is the best choice."
     },
     {
         "title": "Question 42",
@@ -1218,7 +1218,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "- Register the S3 path as an AWS Lake Formation location.\n  -> Lake Formation manages access\n- Add Region-based filters\n  -> each HR role sees only employees in their Region"
     },
     {
         "title": "Question 43",
@@ -1251,7 +1251,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "✔ Check IAM permissions for Step Functions + S3 access\n✔ Check VPC flow logs + security groups for EMR connectivity"
     },
     {
         "title": "Question 44",
@@ -1307,7 +1307,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "To use Spark with Athena → Create a Spark-enabled Athena workgroup."
     },
     {
         "title": "Question 46",
@@ -1363,7 +1363,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Amazon AppFlow is designed specifically to:\n  ✔ Connect to SaaS applications (e.g., Salesforce, Zendesk, Marketo, Google Analytics, etc.)\n  ✔ Automatically pull data into Amazon S3\n  ✔ Provide low-code, managed data movement\n  ✔ Trigger on schedule or events\n  ✔ Require no infrastructure management\n\n  This satisfies both requirements:\n  Store SaaS data in S3 → AppFlow supports direct S3 destinations\n  Analytics with Redshift → Redshift can query S3 via Spectrum or COPY\n  With minimal operational overhead."
     },
     {
         "title": "Question 48",
@@ -1475,7 +1475,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "A data engineer must orchestrate a data pipeline that consists of one AWS Lambda function and one AWS Glue job.\nAWS Step Functions is best"
     },
     {
         "title": "Question 52",
@@ -1503,7 +1503,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Using Glue Data Catalog + Glue Crawlers + Scheduling provides:\n\n✔ Automatic schema detection\n✔ Automatic change tracking\n✔ Central metadata store\n✔ Minimal operational overhead\n\n- Question relevent to Glue Data Catalog so A ad D not correct\n\n❌ Glue Data Catalog + Manual extract-only\n    Only updates S3 automatically not RDS\/Redshift metadata would not auto-update"
     },
     {
         "title": "Question 53",
@@ -1531,7 +1531,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "For predictable workloads:\nProvisioned capacity + scheduled auto-scaling = best performance + lowest cost"
     },
     {
         "title": "Question 54",
@@ -1559,7 +1559,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "To migrate Hive metastore → serverless, persistent, and EMR-compatible, the best choice is:\n- Use AWS Glue Data Catalog as the Hive metastore\n\nDMS - irrelevant so A is incorrect\nin C and D talking regarding Add new Hive metastore cause of cost high"
     },
     {
         "title": "Question 55",
@@ -1615,7 +1615,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "- When you see \"IoT data,\" \"changing structure\/schema,\" and \"Data Catalog\" together:\n- AWS Glue Schema Registry is almost always the answer for the structure changes.\n- Redshift Serverless or Athena is the answer for cost-effective analytics.\n- Glue Data Catalog is the required metadata layer."
     },
     {
         "title": "Question 57",
@@ -1643,7 +1643,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "- relevant to cloud trail So possibility of B and D\n- option B - CloudTrail Management Events - Management events log API calls like CreateBucket, PutBucketPolicy , Not for log S3 object-level writes\n- So answer is B"
     },
     {
         "title": "Question 58",
@@ -1671,7 +1671,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "✅ Use the AWS Glue Data Catalog\n❌ Use Amazon EMR and Apache Ranger - Ranger is for security & access control"
     },
     {
         "title": "Question 59",
@@ -1699,7 +1699,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "To build a governed data lake with row + column security and access via:\n    Athena\n    Redshift Spectrum\n    Hive on EMR\n  with lowest operational overhead, the best solution is:\n  ✔ S3 + Lake Formation"
     },
     {
         "title": "Question 60",
@@ -1793,7 +1793,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "VACUUM REINDEX -- Re-checks Sort Key Distribution + VACUUM FULL (interleaved sort key)"
     },
     {
         "title": "Question 63",
@@ -1821,7 +1821,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Kinesis Data Streams = Real time data\nDynamoDB = comes with 10 milliseconds latency, supports nested JSON format"
     },
     {
         "title": "Question 64",
@@ -1849,7 +1849,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "S3 + Lake Formation + Athena = simplest & secure solution\nLake Formation = Less effort + Fine-grained PII control"
     },
     {
         "title": "Question 65",
@@ -1910,7 +1910,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "✅ Use the query result reuse feature of Amazon Athena for the SQL queries.\nTo cost optimize Athena without new infra and with minimal operational effort, the best solution is: Use Athena query result reuse\n\n❌ Change file format to Apache Parquet\ndoes reduce Athena costs but operational overhead"
     },
     {
         "title": "Question 67",
@@ -1938,7 +1938,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "ALL distribution style for rarely updated small tables to all nodes"
     },
     {
         "title": "Question 68",
@@ -1966,7 +1966,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "✅ NEST_TO_MAP takes multiple columns and nests them into a key-value map\n\n❌ NEST_TO_ARRAY\t- Produces an array, not key-value pairs\n❌ PIVOT\t- Used for reshaping rows ↔ columns, not nesting\n❌ Lambda code\t- Requires Python coding, more effort than DataBrew"
     },
     {
         "title": "Question 69",
@@ -1994,7 +1994,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "✅To protect sensitive call logs in S3 with controlled key access and minimal effort: SSE-KMS + IAM key policies\n❌ SSE-C (customer-provided keys) - Must supply keys with every request"
     },
     {
         "title": "Question 70",
@@ -2022,7 +2022,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "✅ S3 Intelligent-Tiering (default tiers) = lowest cost + lowest operational overhead\n❌ S3 Storage Lens is used to export storage metrics daily to an S3 bucket."
     },
     {
         "title": "Question 71",
@@ -2083,7 +2083,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Amazon Redshift Serverless:\n    - Provision clusters\n    - Manage nodes\n    - Manage resizing\n    - Manage storage\/compute capacity\n    - Manage start\/stop lifecycle\nIt automatically handles:\n    - Compute provisioning\n    - Data warehouse scaling\n    - Pause when idle (no charges)\n    - Resume on demand"
     },
     {
         "title": "Question 73",
@@ -2139,7 +2139,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "For Kinesis → Redshift Serverless streaming with near real-time analytics and minimal ops, choose:\nAmazon Redshift Streaming Ingestion"
     },
     {
         "title": "Question 75",
@@ -2200,7 +2200,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "❌ Option 2: Glue + Redshift Spectrum - Redshift Spectrum queries only S3 Not RDS or DynamoDB"
     },
     {
         "title": "Question 77",
@@ -2228,7 +2228,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Without sts:AssumeRole permissions, SageMaker Studio cannot create or attach to Glue interactive sessions, which causes AccessDenied errors."
     },
     {
         "title": "Question 78",
@@ -2256,7 +2256,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "AWS Glue satisfies all of these because:\n    - Glue crawlers to detect schema dynamically\n    - Supports semi-structured and evolving schemas\n    - Provides connectors for JDBC (SAP, SQL Server), MongoDB, Kafka, DynamoDB\n    - Runs serverless Spark (Glue jobs) → no cluster provisioning\n    - Can meet 15-minute SLA via scheduled or event-driven triggers\n    - Writes directly to S3"
     },
     {
         "title": "Question 79",
@@ -2312,7 +2312,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "For daily ETL on small CSVs:\nGlue Python Shell + pandas = simplest + cheapest + serverless\n  Glue Python Shell Supports :\n          - Runs Python without Spark\n          - Billed per running minute\n          - Perfect for small to medium datasets\n          - Supports pandas, which works well for <100MB CSVs\n          - No cluster costs (serverless)\n\n❌ EKS + custom Python app - Requires managing Kubernetes cluster , cost high\n❌ EMR + PySpark - Big data Analytics our data 100 mb\n❌ AWS Glue PySpark job (Spark) - Higher hourly cost than Python Shell"
     },
     {
         "title": "Question 81",
@@ -2340,7 +2340,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "add known partitions efficiently → use: ALTER TABLE ADD PARTITION … LOCATION …\n❌ MSCK REPAIR TABLE Orders - Scans all folders ( you were told not to scan everything )\n❌ REPAIR TABLE Orders : Not valid\n❌ ALTER TABLE … MODIFY PARTITION - update existing partition metadata"
     },
     {
         "title": "Question 82",
@@ -2368,7 +2368,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Apache Parquet format compressed with Snappy :\n        - Columnar formats → like Parquet and ORC,\n        - Splittable compression → like Snappy (fast + efficient)\n.csv + zip - ZIP is not splittable\nJSON + bzip2 - bzip2 is not splittable\nAvro + LZO - LZO can be splittable but Avro is row-based, not ideal for analytics"
     },
     {
         "title": "Question 83",
@@ -2396,7 +2396,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "By choosing Amazon MWAA, the company can:\n  - Keep existing Airflow DAGs\n  - Keep existing SQL operators\/tasks\n  - Keep Airflow-based orchestration patterns\n  - Move to a fully managed service"
     },
     {
         "title": "Question 84",
@@ -2424,7 +2424,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "✅ AWS Step Functions - Orchestrate an EMR-based ETL pipeline, Maximize performance, cost effective\n❌ Amazon EventBridge - Can trigger jobs\n❌ Amazon MWAA - Managed Airflow = heavy orchestration tool ( expensive )\n❌ AWS Glue Workflows - Best for Glue jobs, not EMR"
     },
     {
         "title": "Question 85",
@@ -2498,7 +2498,7 @@
             },
             {
                 "text": "Schedule a monthly job to copy data that is older than 15 months to Amazon S3 by using the UNLOAD command. Delete the old data from the Redshift cluster. Configure Amazon Redshift Spectrum to access historical data in Amazon S3.",
-                "is_correct": false,
+                "is_correct": true,
                 "explanation": ""
             },
             {
@@ -2512,8 +2512,8 @@
                 "explanation": ""
             }
         ],
-        "multi": false,
-        "overall_explanation": ""
+        "multi": true,
+        "overall_explanation": "Redshift Federated Query → live transactional data\nUNLOAD → S3 + Redshift Spectrum → archived historical data"
     },
     {
         "title": "Question 88",
@@ -2541,7 +2541,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "WriteThroughputExceeded exceptions\n- To fix this, you need better key distribution."
     },
     {
         "title": "Question 89",
@@ -2625,7 +2625,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "AWS Lake Formation provides:\n\n✔ Fine-grained data access control\n✔ Column-level permissions\n✔ Integration with Athena, Redshift Spectrum, EMR\n✔ Governance at table, column, and row level"
     },
     {
         "title": "Question 92",
@@ -2681,7 +2681,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "flow logs to Amazon S3 in Apache Parquet format ( fast query + cost friendly)"
     },
     {
         "title": "Question 94",
@@ -2709,7 +2709,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "The store location table is small and rarely updated.\nEven Distribution -> All Distribution is best option"
     },
     {
         "title": "Question 95",
@@ -2765,7 +2765,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "latency issues during the change data capture => should examine CDCLatencySource instead of CDCIncomingChanges"
     },
     {
         "title": "Question 97",
@@ -2793,7 +2793,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Kinesis Data Firehose defaults to buffering = 60 seconds → too much latency.\nBy using Kinesis Data Streams + KCL, you control your own buffering.\nA 5-second buffer means data reaches S3 well within the 30-second window.\n\n❌ Option 4: Flink + Firehose - Higher operational complexity"
     },
     {
         "title": "Question 98",
@@ -2826,7 +2826,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "1. Daily batch transforms (300 GB\/day at scheduled time)\n  - AWS Glue Crawler handles automatic schema inference\n2. One-time archival transforms (terabytes of data)\n  - Amazon EMR is cost-effective for large-scale, distributed batch processing\n  - EMR also integrates well with MWAA DAG orchestration\n\n❌ Amazon Athena to identify schema\n- Athena queries data but does not automatically crawl or catalog schema\n❌ Amazon Redshift for daily transforms - warehouse not for transformation\n❌ Amazon SageMaker for archived transforms - SageMaker is for ML model training, not general ETL jobs"
     },
     {
         "title": "Question 99",
@@ -2854,7 +2854,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "For a retail dataset requiring specific business validation rules, the only solution that fits is:\nCreate custom AWS Glue Data Quality rulesets"
     },
     {
         "title": "Question 100",
@@ -2910,7 +2910,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "For simple daily stored procedure execution with minimum cost & overhead, the best choice is:\n✔ Run on a schedule using Redshift Query Editor v2"
     },
     {
         "title": "Question 102",
@@ -2971,7 +2971,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Apache Airflow (Amazon MWAA)\n  - Open source\n  - Portable (can run on-prem or in the cloud)\n  - Workflow\/orchestration focused\n\n❌ AWS Data Exchange\t-- Marketplace for datasets, not for orchestration\n❌ Amazon SWF --\tProprietary AWS workflow service, not open source, not portable\n❌ AWS Glue --\tETL service, not portable, not on-prem compatible, not open source"
     },
     {
         "title": "Question 104",
@@ -3027,7 +3027,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Need IAM role that EventBridge uses and the Lambda function's resource-based policy\n❌ trust policy - For Distract"
     },
     {
         "title": "Question 106",
@@ -3055,7 +3055,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "The requirement says:\n\n✔ Apply two layers of server-side encryption\n✔ Files uploaded to S3\n✔ Using a Lambda function is allowed\n\nAWS recently introduced:\nDual-layer server-side encryption with AWS KMS keys (DSSE-KMS)"
     },
     {
         "title": "Question 107",
@@ -3083,7 +3083,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Provisioned Capacity — pre-allocated query processing slots\n\n❌ Increase the query result limit\t- Does not affect query queueing or concurrency\n❌ Use federated queries\t- Changes data source, not query concurrency\n❌ Allow users to a workgroup\tMore users = more load = more queueing, not less"
     },
     {
         "title": "Question 108",
@@ -3111,7 +3111,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "AWS Glue bookmarks track which data has already been processed.\n  However, bookmarks only update when the ETL script calls: job.commit()\n  If commit() is missing,reprocessing the files"
     },
     {
         "title": "Question 109",
@@ -3139,7 +3139,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Apache Airflow (Amazon MVVAA) -- Supports Python and Bash scripts\n\n❌ AWS Step Functions\t-- Can orchestrate services, but cannot directly run Bash scripts without adding Lambda or Batch layers (extra overhead)"
     },
     {
         "title": "Question 110",
@@ -3167,7 +3167,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "✔ AWS DMS full load + CDC → Redshift\n    - Full load (initial historical data)\n    - CDC (Change Data Capture) for ongoing changes\n    - Direct Redshift target\n    - No code needed\n    - Works over Direct Connect\n\n❌ Scheduled AWS Glue ETL - Not real-time; batch only; needs ETL scripting"
     },
     {
         "title": "Question 111",
@@ -3195,7 +3195,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "✔ Serverless → Athena is serverless\n✔ Query S3 with SQL JOINs → Athena supports SQL + JOIN across S3 data\n✔ Partition data → Athena supports partitions via Glue catalog\n✔ ACID properties → Athena supports ACID table formats such as Apache Iceberg and Apache Hudi,"
     },
     {
         "title": "Question 112",
@@ -3223,7 +3223,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "The correct solution is to set up an AWS DMS replication instance in Account_B in eu-west-1.\nbecause\nWhen performing a cross-region migration with AWS Database Migration Service (DMS), AWS generally recommends placing the replication instance in the target region."
     },
     {
         "title": "Question 113",
@@ -3279,7 +3279,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Use Lambda to convert CSV → JSON\nUse Firehose built-in conversion to convert JSON → Parquet"
     },
     {
         "title": "Question 115",
@@ -3307,7 +3307,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "configure the server's security policy accordingly.\n\n❌ Generate new SSH keys\t-- SSH keys do not enforce TLS protocol versions\n❌ Update security group rules\tSGs cannot filter by TLS version\n❌ Install an SSL certificate\t-- Certificates enable TLS but do not enforce min version"
     },
     {
         "title": "Question 116",
@@ -3363,7 +3363,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "from Options Job bookmarks only support incremental data processing"
     },
     {
         "title": "Question 118",
@@ -3391,7 +3391,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "To ensure exactly-once semantics when PutRecord may retry, the best approach is:\n✔ Embed a unique ID and deduplicate downstream"
     },
     {
         "title": "Question 119",
@@ -3447,7 +3447,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "For real-time anomaly detection with the lowest latency, the best solution is:\n✔ Publish data to Kinesis Data Streams + detect drops using Managed Apache Flink"
     },
     {
         "title": "Question 121",
@@ -3475,7 +3475,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "option B is only which all component definition match"
     },
     {
         "title": "Question 122",
@@ -3503,7 +3503,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "VPC gateway endpoint For S3\/DynamoDB\nVPC interface endpoint For other AWS Services"
     },
     {
         "title": "Question 123",
@@ -3564,7 +3564,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "AWS Glue crawlers create one table per logical dataset.\nOption 1 prevents schema-based splits\nOption 4 ensures a single logical table path\n\n❌ Object format + schema same but ignore compression\t-- Compression differences can trigger separate tables\n❌ Schema same but ignore format & compression\t-- Forcing only schema consistency is not enough; format differences create new tables\n❌ Similar naming pattern -- Naming alone doesn’t control Glue table creation; folder structure matters more1"
     },
     {
         "title": "Question 125",
@@ -3597,7 +3597,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "✔ 1. Increase the message retention period\nDefault retention could be too short (e.g., 4 days max 14 days)\n✔ 2. Attach a Dead-Letter Queue (DLQ)\nWhen messages fail to be processed after several retries, SQS moves them to DLQ instead of deleting them\nAllows operators to reprocess them later → no data loss"
     },
     {
         "title": "Question 126",
@@ -3625,7 +3625,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "For real-time dashboards with minimal latency, the best (and intended) solution is:\n✔ OpenSearch + OpenSearch Dashboards\n\n❌ Athena + Hive + Grafana\t-- Athena queries S3 batch-style, not real-time; high latency\n❌ Athena + Keyspaces + QuickSight\t-- Again dependent on S3 & Athena queries → seconds to minutes of latency\n❌ Glue + S3 Select + QuickSight\t-- S3 Select is per-object, not streaming; QuickSight refreshes are not real-time"
     },
     {
         "title": "Question 127",
@@ -3681,7 +3681,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "To transform and ingest data from Kinesis into OpenSearch with minimal ops effort, the ideal solution is:\n\n✔ Kinesis Data Firehose + Lambda transform + OpenSearch Service"
     },
     {
         "title": "Question 129",
@@ -3737,7 +3737,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "To allow users to authenticate to Redshift Query Editor using a third-party IdP, Redshift must first trust that IdP.\nThe first step is to:\n✔ Register the external IdP inside Amazon Redshift as an \"identity provider\" (OIDC\/SAML)"
     },
     {
         "title": "Question 131",
@@ -3765,7 +3765,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "The cluster shows this behavior during ETL:\nCPU usage = high\nMemory usage < 30%\nCluster is CPU-bound\n-> Means General purpose instances are not a good fit\nCompute optimized instances provide more CPU per dollar"
     },
     {
         "title": "Question 132",
@@ -3793,7 +3793,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "The issue is:\n    When Glue job reruns → duplicate rows are inserted into Redshift\nTo avoid duplicates, you need MERGE \/ UPSERT behavior.\nRedshift does not support direct \"UPSERT\" via COPY, so the common pattern is:\nLoad new data into a staging table\nRun SQL to:\n  UPDATE existing rows\n  INSERT new rows\nThis guarantees no duplicates and preserves the latest data.\n\n❌ ResolveChoice transform  - Resolves schema ambiguities—not relational upserts or deduping in Redshift"
     },
     {
         "title": "Question 133",
@@ -3821,7 +3821,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "A single COPY command can ingest hundreds or thousands of files in parallel"
     },
     {
         "title": "Question 134",
@@ -3849,7 +3849,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "FindMatches"
     },
     {
         "title": "Question 135",
@@ -3877,7 +3877,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Even though the Glue crawler excluded .json files from the catalog, Athena queries are still scanning them because:\n\nAthena scans all objects under the table’s S3 location, regardless of catalog exclusions.\n\nTo prevent Athena from reading the .json files and achieve the shortest query times, the .json files must be physically separated (different prefix\/path).\n\nExample:\ns3:\/\/bucket\/data\/csv\/   → Athena table location\ns3:\/\/bucket\/data\/json\/  → Excluded data"
     },
     {
         "title": "Question 136",
@@ -3905,7 +3905,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "if S3 bucket is encrypted by KMS and Lambda funvtion execution role does not have permission to access"
     },
     {
         "title": "Question 137",
@@ -3933,7 +3933,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "The requirement:\n\n✔ Update 1,000 Glue Data Catalog tables\n✔ Change data quality rules\n✔ Minimum operational overhead\n\nThe most efficient approach is to:\n  Use a single Lambda function Loop through the tables\n  Use AWS Glue Data Quality APIs to update the rules programmatically\n\n❌ ETL pipeline + Lambda per table --\tToo much overhead; creates & runs 1,000 jobs\n❌ EMR pipeline\t-- Heavy, expensive, and not needed for catalog updates\n❌ Manual console edits\t-- Impossible to scale to 1,000 tables; very high operational overhead"
     },
     {
         "title": "Question 138",
@@ -3961,7 +3961,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Branch A was merged & deployed to production.\nBranch B was created earlier from master.\nBefore merging Branch B into master, the developer must update Branch B with the latest changes from master to avoid conflicts and ensure compatibility.\n\n❌ git pull master -- Incorrect syntax"
     },
     {
         "title": "Question 139",
@@ -3994,7 +3994,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "The table Employee has a compound sort key defined as:\n(Region ID, Department ID, Role ID)\n\nIn compound sort keys, sorting and data organization happen left → right, meaning:\n- Region ID (highest impact)\n- Department ID\n- Role ID (lowest impact)"
     },
     {
         "title": "Question 140",
@@ -4022,7 +4022,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "The company has millions of very small 1 KB JSON files, which creates a classic small files problem in data lakes.\nThis leads to:\n - Too many S3 GetObject calls\n - Slow Spark job startup and shuffle stages\n - Longer ETL processing time\n\n🎯 Why the Correct Option Works\nAWS Glue provides a feature called dynamic frame file grouping, which automatically:\n - Combines many small files into fewer partitions\n - Reduces overhead during Spark ETL execution\n - Speeds up Glue job performance significantly\n\n❌ Lambda grouping → operationally complex\n❌ Redshift COPY → not suitable for tiny JSON raw data\n❌ EMR → heavier Ops & cost"
     },
     {
         "title": "Question 141",
@@ -4050,7 +4050,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "When diagnosing a workflow (DAG) failure in Amazon MWAA (Apache Airflow), you need to see why a task failed, because DAG failures usually come from failing tasks inside the DAG.\nTask logs -- Shows execution logs for individual tasks — best for debugging failures\n\n❌ WebServer logs\t-- Logs web UI interactions (not task failures)\n❌ Scheduler logs\t-- Logs scheduling decisions, not execution errors\n❌ DAGProcessing logs\t-- Logs DAG parsing, not runtime task failures"
     },
     {
         "title": "Question 142",
@@ -4083,7 +4083,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "The requirement is:\nEnsure no data is accessible from outside the company’s AWS environment.\nThis means:\n  - No public internet access\n  - All traffic stays inside private networking\n  - S3 access must stay internal\n  - Provider ingestion must not expose data publicly"
     },
     {
         "title": "Question 143",
@@ -4111,7 +4111,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "The requirement is:\nIngest new S3 files into Redshift in near real time when new files arrive.\n\nUsing S3 Event Notifications + Lambda provides:\n  - Event triggering when new S3 object arrives\n  - Immediate invocation of Lambda\n  - Lambda can execute a COPY command into Redshift\n  - Fully serverless and scalable\n  - No polling, no scheduling delays\n\n❌ Query editor v2 schedule\t-- Scheduling ≠ near real-time, introduces delay, manual configuration, not event-driven.\n❌ Aurora zero-ETL → Redshift --\tOnly works for Aurora databases, not S3 files. Not relevant to file ingestion.\n❌ AWS Glue job bookmarks --\tStill requires job scheduling\/triggers, not near real-time; more ETL overhead than needed."
     },
     {
         "title": "Question 144",
@@ -4139,7 +4139,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Redshift Streaming Ingestion:\n  - Directly consumes from Kinesis Data Streams\n  - No Firehose, no S3 staging, no batch COPY jobs\n  - Supports materialized views to query streaming data\n  - Managed & serverless ingestion path, minimal configuration\n  - Lowest latency + lowest operational complexity"
     },
     {
         "title": "Question 145",
@@ -4167,7 +4167,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "✔ Incremental sync (daily CDC)\nDMS CDC (Change Data Capture) reads only new rows based on the monotonically increasing column\nAvoids full reloads → efficient & fast"
     },
     {
         "title": "Question 146",
@@ -4195,7 +4195,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "➡️ Relational DB → S3 → Parquet → CDC → Least Effort = AWS DMS"
     },
     {
         "title": "Question 147",
@@ -4223,7 +4223,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "“small records” + “high throughput”\t-- KPL\n“batch \/ aggregate automatically”\t-- KPL\n“efficient shard usage” --\tKPL\n“unreliable network, retry, buffering”\t-- KPL\n“file logs ingestion”\t-- Kinesis Agent\n“stream to S3\/Redshift\/OpenSearch” --\tFirehose"
     },
     {
         "title": "Question 148",
@@ -4251,7 +4251,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "FindMatches"
     },
     {
         "title": "Question 149",
@@ -4284,7 +4284,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "The question describes a setup using:\n  KPL (Producer) → publishes to Kinesis Data Streams\n  KCL (Consumer) → reads from Kinesis Data Streams\n  Auto-scaling stream → shards can increase\/decrease\nThen the issue appears:\n  The consumer system (KCL) receives duplicated data.\nThe question asks\n👉 Which factors could cause the consumer to receive duplicate records?\n\n✔ The producer experienced network-related timeouts\n    Kinesis stores up to 7-day records.\n    KCL does not guarantee exactly-once delivery.\n    Retried writes = duplicates in the stream\n\n✔ There was a change in the number of shards, record processors, or both\n    Shard iterators change\n    KCL leases are reassigned\n    Record processors restart"
     },
     {
         "title": "Question 150",
@@ -4296,7 +4296,7 @@
                 "explanation": ""
             },
             {
-                "text": "Use AWS Glue to build ingestion pipelines from the operational systems into Amazon DynamoDBuild dashboards in Amazon QuickSight that track the orders.",
+                "text": "Use AWS Glue to build ingestion pipelines from the operational systems into Amazon DynamoDB Build dashboards in Amazon QuickSight that track the orders.",
                 "is_correct": false,
                 "explanation": ""
             },
@@ -4312,7 +4312,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Glue → Redshift → QuickSight\t✔\tLow\tBest solution\nJDBC -- not DynamoDB\nGlue → DynamoDB\t✖\tMedium\tWrong data store\nDMS → DynamoDB → Grafana\t✔\tHigh\tToo complex\nDMS → DynamoDB → QuickSight\t✖\tHigh\tNot supported directly"
     },
     {
         "title": "Question 151",
@@ -4345,7 +4345,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "- Supported graph query languages: Gremlin, openCypher, SPARQL"
     },
     {
         "title": "Question 152",
@@ -4373,7 +4373,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Requirements :\n- Optimal throughput from each device\n- Stream-processing application\n- Dedicated throughput for each internal consumer\n\n✔ Use Kinesis Data Streams + PutRecords + Enhanced Fan-Out for dedicated consumer throughput and high ingest performance.\n\n❌ PutRecordBatch → Kinesis Data Firehose - doesn't support enhanced fan-out\n❌ KPL → Kinesis Data Firehose w\/ enhanced fan-out - Firehose does not support enhanced fan-out at all\n❌ Streams + EC2 Scaling - No dedicated throughput per consumer"
     },
     {
         "title": "Question 153",
@@ -4406,7 +4406,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "performance problem because :\n    Scanning too many small CSV files\n    Row-based CSV format (slow with Redshift Spectrum)\n    No partitioning, so Spectrum scans all data every query\n\nPartition by order date -- Queries on daily aggregates hit only 1 partition\nColumnar Format (Parquet\/ORC) -- reducing I\/O and cost."
     },
     {
         "title": "Question 154",
@@ -4434,7 +4434,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Mode\t            Root User Can Override?\t             Use Case\nGovernance mode\t❗Yes (via special permissions)\tProtect against accidental deletes\nCompliance mode\t❌ No (cannot be changed by anyone)\tMeets legal\/regulatory requirements"
     },
     {
         "title": "Question 155",
@@ -4523,7 +4523,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "You have:\n\nA central governance account using Lake Formation (data mesh pattern).\nA new Redshift Serverless data product.\nTwo consumer teams needing different column-level access."
     },
     {
         "title": "Question 158",
@@ -4584,7 +4584,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "Fluent Bit + OpenTelemetry\n  Fluent Bit is a lightweight log forwarder commonly used for Kubernetes logs\n  OpenTelemetry is the CNCF standard for tracing + metrics\n\nAmazon OpenSearch\n    Features like Trace Analytics allow correlation between:\n        Logs\n        Traces\n        Metrics\n        Request flows"
     },
     {
         "title": "Question 160",
@@ -4612,7 +4612,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "✔ DynamoDB Streams\nCaptures inserts, updates, deletes in real time\n\n✔ Lambda Consumer\nProcesses each stream record\nTransforms and indexes it into OpenSearch\n\n❌ Step Functions + S3 + Lambda\t-- Batch\/export based, not near real-time\n❌ AWS Glue job\t-- Glue is ETL batch-oriented, not streaming\n❌ Custom OpenSearch plugin\t-- High development effort, unnecessary, not typical"
     },
     {
         "title": "Question 161",
@@ -4640,7 +4640,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "AUTO allows Redshift to:\n✔ Start with EVEN distribution\n✔ Later automatically change to KEY or ALL if beneficial\n✔ Avoid manual tuning or redefinition\n\n❌ ALL - Small dimension tables\n❌ EVEN - Round-robin distribution\n❌ KEY - When joins happen on a common column"
     },
     {
         "title": "Question 162",
@@ -4696,7 +4696,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Requirements from the Question:--\nMultiple different warehouse engines:\n  Amazon Redshift\n  Teradata Vantage (on AWS)\n  Google BigQuery\nNeed a single pipeline\nRun transformations using source engines\nJoin the data\nWrite output to Apache Iceberg in Amazon S3\nNeeds least operational effort\n\nAthena Federated Queries :\n    supports Amazon Redshift\n    Teradata\n    BigQuery\n\nUse native connectors in AWS Glue - not supports Teradata or BigQuery natively\nUse EMR + Spark -- Not lowest operational overhead\nUse AppFlow - AppFlow does not support BigQuery"
     },
     {
         "title": "Question 164",
@@ -4724,7 +4724,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "✔ Use IAM Roles for Service Accounts (IRSA) by attaching an IAM role to worker nodes and mapping it to the EKS service account so pods can access DynamoDB securely.\n\n❌ Store credentials in S3 - Extremely insecure\n❌ IAM user + environment variables -- IAM user access keys must not be stored in env variables\n❌ IAM user + Kubernetes Secrets -- Bad operational overhead"
     },
     {
         "title": "Question 165",
@@ -4752,7 +4752,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Secure connection, no public internet -- AWS Direct Connect best option\n\n❌ Direct Connect + Secrets Manager + Presigned URLs one-day expiration dates. -- Not asked"
     },
     {
         "title": "Question 166",
@@ -4785,7 +4785,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "❌ Use Lambda to update Data Catalog - Custom code ( more operational overhead )"
     },
     {
         "title": "Question 167",
@@ -4813,7 +4813,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "ETL -> glue workflow"
     },
     {
         "title": "Question 168",
@@ -4841,7 +4841,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Redshift database role for each team -- Suitable option"
     },
     {
         "title": "Question 169",
@@ -4869,7 +4869,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "MSK supports elastic storage expansion\nMSK now supports auto storage scaling\nPrevents disk full → prevents broker crashes"
     },
     {
         "title": "Question 170",
@@ -4897,7 +4897,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Use an AWS Glue crawler with classifiers to build a data catalog and automatically detect and store data formats."
     },
     {
         "title": "Question 171",
@@ -4925,7 +4925,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "DataBrew + Custom PII Categories = Use Custom Data Quality Rules"
     },
     {
         "title": "Question 172",
@@ -4953,7 +4953,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Data Quality Definition Language (DQDL)\n\n❌ Lambda to check missing data and fill values -- custom logic not suitable\n❌ Glue Studio fill missing values with common values -- glue studio for visual dashboard\n❌ Athena query to drop missing rows -- Still overwrites data even if incomplete"
     },
     {
         "title": "Question 173",
@@ -4981,7 +4981,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "- S3 Storage Lens is used to export storage metrics daily to an S3 bucket.\n- Storage Lens can managed Organiztion, Accounts, Regions and Buckets > Aggregate Report > Analyze > Optimize them all\n\n> Storage Lens - Default Dashboard\n  - Can't be deleted, but can be disabled\n\n> Storage Lens - Metrices\n  - Summary Metrics\n    - Provide metrics related to S3 storage including objects.\n  - Cost-Optimization Metrics\n    - Provide metrics of storage cost and Optimization.\n  - Data Protection Metrices\n    - Provide metrics for Data Protection Features.\n  - Access-Management Metrices\n    - Provide metrices for S3 Object Ownership\n  - Event Metrices\n    - Provide metrices for S3 Event Notifications\n  - Performance Metrices\n    - Provide insights for S3 Transfer Acceleration\n  - Activity Metrices\n    - Provide metrices about how your storage is requested\n  - Detailed Status Code Metrices\n    - Provide insights for HTTP staus codes."
     },
     {
         "title": "Question 174",
@@ -5037,7 +5037,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "DynamoDB TTL (Time To Live):\n\n✔ Automatically deletes items past the TTL timestamp\n✔ Does not disrupt reads\/writes — deletion happens in background\n✔ Helps control costs by removing old data = lower storage costs\n✔ Requires almost zero ongoing maintenance"
     },
     {
         "title": "Question 176",
@@ -5050,7 +5050,7 @@
             },
             {
                 "text": "Add the S3 bucket as a resource that the QuickSight service role can access.",
-                "is_correct": false,
+                "is_correct": true,
                 "explanation": ""
             },
             {
@@ -5060,17 +5060,17 @@
             },
             {
                 "text": "Add an IAM policy to the QuickSight service role to give QuickSight access to the KMS key that encrypts the S3 bucket.",
-                "is_correct": false,
+                "is_correct": true,
                 "explanation": ""
             },
             {
                 "text": "Add the KMS key as a resource that the QuickSight service role can access.",
-                "is_correct": true,
+                "is_correct": false,
                 "explanation": ""
             }
         ],
-        "multi": false,
-        "overall_explanation": ""
+        "multi": true,
+        "overall_explanation": "Option A. Use existing KMS key to encrypt connections -- Irrelevant — KMS does not encrypt \"connections\"\nOption C. Use AWS RAM to share S3 bucket -- S3 buckets cannot be shared through RAM\nOption E. Add the KMS key as a resource -- You must assign permissions, not just add as resource — D handles this correctly"
     },
     {
         "title": "Question 177",
@@ -5098,7 +5098,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "→ S3 Event Notifications + Lambda gives near real-time trigger, no waiting for batch jobs.\n→ Lambda triggers\n→ Athena fits perfectly:\n          - Serverless\n          - Pay-per-query\n          - Works directly on S3\n          - No infrastructure to manage\n→ QuickSight integrates smoothly with Athena\n\n\nWhen you see:\n✔ small files\n✔ S3 uploads → near real-time\n✔ one-time queries\n✔ cost-effective\n✔ serverless\n✔ dashboard\n➡ Think: S3 → Lambda → Glue → Athena → QuickSight"
     },
     {
         "title": "Question 178",
@@ -5111,7 +5111,7 @@
             },
             {
                 "text": "Configure each of the Regional EFS file systems to replicate data to the data science team's Region. In the data science team’s Region, configure the Lambda functions to mount the replica file systems. Use the Lambda functions to process the data.",
-                "is_correct": false,
+                "is_correct": true,
                 "explanation": ""
             },
             {
@@ -5121,12 +5121,12 @@
             },
             {
                 "text": "Use AWS DataSync to transfer files from each of the Regional EFS files systems to the file system that is in the data science team's Region. Configure the Lambda functions in the data science team's Region to mount the file system that is in the same Region. Use the Lambda functions to process the data.",
-                "is_correct": true,
+                "is_correct": false,
                 "explanation": ""
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Amazon EFS cross-Region replication, which automatically and continuously replicates data from each Regional EFS file system into the data science team’s single Region.\nOnce replicated, the Lambda functions run only in that Region, mount the local EFS replicas, and process the data.\n\n❌ Option 1: VPC peering + mount remote EFS\n      - EFS cannot be mounted cross-Region, even with VPC peering.\n      - EFS is Region-scoped, so this design does not work.\n❌ Option 3: Deploy Lambda in each Region and store output in S3\n      - Requires multi-Region Lambda deployments and orchestration - too complex\n❌ Option 4: AWS DataSync to copy EFS data\n      - Requires DataSync agents, schedules, and monitoring\n      - More setup required"
     },
     {
         "title": "Question 179",
@@ -5215,7 +5215,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "To meet requirements:\n1. Encrypt data at rest\n2. Encrypt data in transit\n3. Single configuration\n      - EMR supports only one security configuration per cluster\n      - So options involving two separate configurations are invalid\n\nOption 1\t❌ EMR doesn't support attaching 2 security configurations\nOption 2\t❌ Mixes up \"local disk encryption\" with S3; and incorrect context\nOption 4\t❌ Redundant wording but similar to correct, however EMR security configuration is applied during cluster creation, not after like \"attach\" post-creation"
     },
     {
         "title": "Question 182",
@@ -5248,7 +5248,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "1. Amazon Redshift ML to generate recommendations\n      Redshift ML lets you:\n          Train models directly inside Redshift using SQL\n          Use those models for real-time recommendations\n2. Invoke SageMaker endpoint for predictions\n    This will give :\n          Real-time predictions\n          Future inventory forecasting via the model\n❌ Use Amazon Redshift ML to schedule regular data exports\t -- Not related to real-time predictions or recommendations\n❌ Use SageMaker Autopilot to create dashboards\t-- Autopilot doesn't create dashboards, nor integrates with Redshift dashboards\n❌ Use Redshift as file storage system\t-- Redshift is not for file archiving and does not solve ML needs"
     },
     {
         "title": "Question 183",
@@ -5276,7 +5276,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "- recipes type requirement for all csv files so AWS Glue DataBrew recipes fit to it"
     },
     {
         "title": "Question 184",
@@ -5304,7 +5304,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "ANALYZE COMPRESSION examines the data in each column and recommends the best compression encoding based on the actual data distribution.\n\n❌ ANALYZE\t-- Only updates statistics for query planning, not compression\n❌ VACUUM REINDEX\t-- Cleans up indexes, doesn't address compression\n❌ VACUUM RECLUSTER\t-- Reclusters data based on sort keys, doesn't fix encoding"
     },
     {
         "title": "Question 185",
@@ -5332,7 +5332,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "For the first 30 days, customer records must be immediately accessible → S3 Standard is appropriate.\nAfter 30 days, access becomes infrequent, so shift to S3 Standard-IA.\nso lifecycle policy is best option"
     },
     {
         "title": "Question 186",
@@ -5360,7 +5360,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "LAC-A (Level-Aware Calculation – Aggregate) lets you force aggregation at a specific dimensional level (e.g., Region), independent of drill paths."
     },
     {
         "title": "Question 187",
@@ -5388,7 +5388,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "machine learning model to detect pii information"
     },
     {
         "title": "Question 188",
@@ -5449,7 +5449,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "❌ Increase the query timeout duration\tTimeout does not cause empty results.\n❌ Restart Athena -- Athena is serverless so no restart concept"
     },
     {
         "title": "Question 190",
@@ -5477,7 +5477,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Amazon Managed Workflows for Apache Airflow (Amazon MWAA) -- for complex ETL , support python, directly manage Salesforce APIs or EMR clusters\n\n❌ AWS Step Functions\t-- Can orchestrate services but not ideal for Python-centric ETL logic\n❌ AWS Glue\t-- Runs ETL jobs, but not a general orchestrator; cannot directly manage Salesforce APIs or EMR clusters.\n❌ Amazon EventBridge\t-- Event routing, not workflow orchestration;"
     },
     {
         "title": "Question 191",
@@ -5533,7 +5533,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "S3 Object Lambda + Amazon Comprehend is the Best Choice\n    S3 Object Lambda lets you transform data on the fly when it is accessed, without changing or duplicating the original S3 objects. By integrating it with Amazon Comprehend’s PII detection\n\nAmazon Macie -- Detect PII not redact or remove\nAWS Glue DataBrew -- Requires ETL jobs, job scheduling, and managing multiple S3 buckets\nFirehose is designed for streaming ingestion"
     },
     {
         "title": "Question 193",
@@ -5561,7 +5561,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "For security violations with user attribution,\n👉 AWS CloudTrail + CloudWatch alarms is the correct and recommended solution."
     },
     {
         "title": "Question 194",
@@ -5589,7 +5589,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "SUPER is a flexible column type that can hold:\n\n✔ JSON objects\n✔ Arrays\n✔ Nested structures\n✔ Key-value maps\n✔ Mixed types"
     },
     {
         "title": "Question 195",
@@ -5617,7 +5617,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Amazon AppFlow\n    Purpose-built, no-code service to pull data from Salesforce\n    Ideal for large datasets (100 GB)\nAWS Glue\n    Managed ETL service for batch processing\n    Well-suited for correlating 2 GB\/day MySQL data with Salesforce data\nAWS Step Functions\n    Lightweight orchestration for scheduled workflows\n    Much lower operational overhead than Airflow"
     },
     {
         "title": "Question 196",
@@ -5673,7 +5673,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "The Choice state in AWS Step Functions is used to make decisions based on the input data. It allows the workflow to follow different execution paths depending on the content of the incoming data, which is exactly the requirement."
     },
     {
         "title": "Question 198",
@@ -5785,7 +5785,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "To publish AWS Glue Data Quality scores into Amazon DataZone, the correct and simplest approach is:\n👉 DQDL ruleset + scheduled Glue Data Quality run + DataZone Glue data source with data quality enabled"
     },
     {
         "title": "Question 202",
@@ -5813,7 +5813,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Requirements :\nAmazon Redshift supports logging of:\n✔ User activity logs\n✔ Connection logs\n✔ User logs\n✔ Query logs\n\nonly in Amazon S3.\n\nSo the correct setup is:\n      - Create an S3 bucket\n      - Enable Redshift logging\n      - Configure Redshift to store logs in that S3 bucket\n\n❌ EFS\nRedshift does not support logging to EFS.\n\n❌ Aurora MySQL\nRedshift does not log to databases.\n\n❌ EBS\nRedshift does not log to EBS volumes."
     },
     {
         "title": "Question 203",
@@ -5841,7 +5841,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Best choise is :-\nSchema Conversion Tool = to migrate the schema.\nAWS Database Migration Service = to migrate the data."
     },
     {
         "title": "Question 204",
@@ -5869,7 +5869,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Amazon Redshift Serverless automatically scales compute up and down based on query demand.\nIt is ideal for unpredictable query spikes and few-hours-per-day usage.\nWorks natively with Amazon QuickSight (Direct Query mode) and provides fast query performance.\nNo cluster management, capacity planning, or scaling actions are required."
     },
     {
         "title": "Question 205",
@@ -5897,7 +5897,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "> DynamoDB - Throttling\n\n- If we exceed provisioned RCUs or WCUs, we get\n  “ProvisionedThroughputExceededException”\n\nSolution :\n- It’s then advised to do an exponential backoff retry\n- Distribute Partition Keys"
     },
     {
         "title": "Question 206",
@@ -5925,7 +5925,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "For real-time monitoring and alerting of Step Functions pipelines, the best and simplest solution is:\n👉 Amazon EventBridge + Amazon SNS\n\n❌ Writing notifications to S3 (Options 1 & 2)\nNot real-time\n❌ AWS CloudTrail + SNS\nDelayed"
     },
     {
         "title": "Question 207",
@@ -5953,7 +5953,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Reserved concurrency:\n  - This prevents other Lambda functions in the account from consuming concurrency needed by the API’s Lambda.\n  - addresses throttling caused by account-level concurrency limits.\n\n❌ Increase DynamoDB RCUs -- The issue is Lambda throttling, not DynamoDB throughput.\n❌ Provisioned concurrency -- Prevents cold starts\n❌ Increase timeout or memory -- May improve execution speed Does not prevent throttling"
     },
     {
         "title": "Question 208",
@@ -5981,7 +5981,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "AWS Lake Formation supports fine-grained access control (column-level and row-level) on data stored in Amazon S3.\nYou can catalog the JSON schema and then:\nAllow all users to query non-PII columns\nRestrict PII columns to a limited group\n\n❌ Split files using AWS Glue\n❌ Amazon Macie - Macie detects and reports PII , Does not enforce access control"
     },
     {
         "title": "Question 209",
@@ -6070,7 +6070,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "athena + partition data best solution to run query faster"
     },
     {
         "title": "Question 212",
@@ -6098,7 +6098,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "= 1.0 means 100% of the compared records must match\nIn AWS Glue Data Quality, the \"ReferentialIntegrity\" rule is specifically designed to check if the values in a set of columns in your primary dataset exist in the columns of a reference dataset.\n\nDatasetMatch is used to compare the similarity of two entire datasets"
     },
     {
         "title": "Question 213",
@@ -6126,7 +6126,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "AWS DMS with CDC is designed for continuous replication from an on-premises database to AWS.\nIt performs:\nInitial full load of existing PostgreSQL data\nOngoing change data capture (CDC) to replicate inserts, updates, and deletes in near real time\n\n❌ pg_dump + SCT (nightly) -- Batch-based, High latency (once per night)\n❌ pg_dump → S3 → COPY -- Manual and operationally heavy\n❌ AWS DMS full load every night (no CDC) -- Does not provide near real-time updates"
     },
     {
         "title": "Question 214",
@@ -6154,7 +6154,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "As data are CSV and Json Format\nAWS S3 -> AWS Glue crawler to catalog -> Amazon Athena workgroup for analyses\nbest option"
     },
     {
         "title": "Question 215",
@@ -6182,7 +6182,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Aurora zero-ETL integration with Amazon Redshift : -- Near real-time replication from Aurora to Redshift, Minimal latency\n❌ Federated queries\nQueries Aurora directly, impacting the operational database"
     },
     {
         "title": "Question 216",
@@ -6294,7 +6294,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "For a low-maintenance, business-friendly data catalog with glossary support, the best solution is:\n👉 Amazon DataZone"
     },
     {
         "title": "Question 220",
@@ -6350,7 +6350,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "For small, infrequent CSV files landing in S3 that must be loaded into Redshift, the simplest and most cost-effective ETL solution is:\n👉 S3 event → EventBridge → Lambda → Redshift COPY\n\n❌ Amazon Data Firehose\nFirehose does not pull data from S3;\n❌ Amazon Redshift Spectrum\nSpectrum is for querying data in S3, not loading it into Redshift\n❌ AWS Database Migration Service (DMS)\nDesigned for database-to-database replication"
     },
     {
         "title": "Question 222",
@@ -6378,7 +6378,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "When you need fast, daily updates to a massive S3-based table, the best and fastest approach is:\n👉 Apache Hudi on Amazon EMR\n\n❌ EMR Spark job without Hudi\nRequires scanning and rewriting large portions (or all) of the 1 TB dataset , Much slower runtime\n❌ AWS Glue Spark job without Hudi\nGlue Spark jobs still require large data scans and rewrites , Slower than incremental storage frameworks like Hudi\n❌ AWS Glue + Pandas\nPandas cannot handle 1 TB datasets, Will fail due to memory constraints"
     },
     {
         "title": "Question 223",
@@ -6411,7 +6411,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "Spark ETL than need to check\nUse the Spark UI and AWS Glue metrics to monitor data skew in the Spark executors.\nand\nEnable the --write-shuffie-files-to-s3 job parameter. Use the salting technique."
     },
     {
         "title": "Question 224",
@@ -6439,7 +6439,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "If services in the same VPC and same security group cannot communicate → Allow inbound TCP traffic with the security group as the source.\n\n❌ Allow TCP on UDP ports - TCP ≠ UDP irrelevant\n❌ Use private IP or DNS name as source -- Security groups do not support DNS names\n❌ Modify SSH rule and outbound rules -- irrelevant"
     },
     {
         "title": "Question 225",
@@ -6467,7 +6467,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Scenario :\n      - Pipeline type: Data pipeline for BI reports\n      - Problem: Data missing from reports\n      - Stage: Data quality check before data is written to storage\n\nAWS Glue Data Quality (DQ)\n  Built-in rules:\n      IsComplete → checks for NULL values\n      ReferentialIntegrity → validates foreign key–like relationships\n\n❌ SageMaker Data Wrangler (Options 1 & 4) -- not ETL pipelines\n❌ SQL transforms in Glue -- Requires custom SQL logic"
     },
     {
         "title": "Question 226",
@@ -6495,7 +6495,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Only Option A where all Definition are match"
     },
     {
         "title": "Question 227",
@@ -6523,7 +6523,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "COPY command than Redshift to Other Means ❌  Option A\n\nOption B : AWS Glue job to connect to the Redshift data warehouse + Glue job to use the Redshift UNLOAD command to load data S3\nSuitable"
     },
     {
         "title": "Question 228",
@@ -6551,7 +6551,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Requirements : --\nService: Amazon Redshift (shared cluster)\nUsers: Two departments (A and B)\nDepartment A → access only to A tables\/views\nDepartment B → access only to B tables\/views\n\nOption C and Option D irrelevant\n\nDatabase = isolation, no joins\nSchema = organization + security + flexibility\n\nRedshift + multiple teams + shared data + cross-team queries → use schemas"
     },
     {
         "title": "Question 229",
@@ -6579,7 +6579,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Requirements :\nSource: Amazon MSK (Apache Kafka streaming data)\nTarget: Amazon Redshift data warehouse\nLow data access time (near real-time analytics)\nOptimizes storage costs\nLEAST operational overhead\n\nAmazon Redshift provides native streaming ingestion from Amazon MSK using:\n      - External schema mapped to the MSK topic\n      - Materialized view to consume and persist streaming data\n\nThat provide :\nLow latency: Redshift reads data directly from Kafka streams\nOptimized storage: Only materialized (needed) data is stored\n\n❌ Glue streaming → S3 → Redshift Spectrum - Higher latency (multiple hops)\n❌ External schema + Redshift table (without materialized view) - do not persist streaming data\n❌ MSK → S3 → Lambda → Redshift - High operational complexity"
     },
     {
         "title": "Question 230",
@@ -6607,7 +6607,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Service: AWS Glue ETL\nStorage: Amazon S3\nFile pattern:\n- New file every hour\n- Size: 200–300 KB\n- Historical data: 44,000 small files\nSecond pipeline:\n- Reads historical files\n- Uses smallest worker type\n- Experiencing performance issues\n\nRequirements - Improve ETL performance, Do so MOST cost-effectively\n\nAWS Glue DynamicFrame grouping: Combines many small S3 files into larger logical partitions\n\n❌ Use a larger worker type -- high cost\n❌ Increase the number of workers -- better performance with tiny files\n❌ Enable AWS Glue auto scaling -- Still pays for additional workers\n\nGlue + S3 + thousands of small files + slow performance → DynamicFrame grouping"
     },
     {
         "title": "Question 231",
@@ -6635,7 +6635,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Requirements :\nCombine data from multiple SaaS applications\nPerform analytics and dashboards in Amazon QuickSight\n\nAmazon AppFlow lets you easily and securely move data between SaaS apps (like Salesforce, SAP, Slack) and AWS or other data stores (like S3, Redshift, Snowflake).\n\n❌ Lambda + custom API calls -- High operational overhead not for saas\n❌ Athena federated queries using Lambda connectors -- Designed for querying to other database (RDS\/Aurora PostgreSQL or MySQL)\n❌ Exporting Excel files manually -- Not practical"
     },
     {
         "title": "Question 232",
@@ -6663,7 +6663,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Scenario :\nMultiple applications running on AWS\nEach application outputs logs\n\nRequirements :\nQuery logs\nVisualize logs\nNear real-time access\n\nAmazon OpenSearch Service - Purpose-built for log analytics, Near real-time ingestion\n\n❌ CloudWatch Logs → S3 → Athena - batch vise not Near real-time\n❌ CloudWatch Logs Anomaly Detection - Detects anomalies only\n❌ Send logs directly to QuickSight (SPICE) - QuickSight is for BI analytics, not log streaming"
     },
     {
         "title": "Question 233",
@@ -6691,7 +6691,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "stored data to conduct daily analysis -- Parquet format make Query Easy and Fast"
     },
     {
         "title": "Question 234",
@@ -6719,7 +6719,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Data are Already partitioned so Apply partition filters help Query Easy and Fast"
     },
     {
         "title": "Question 235",
@@ -6747,7 +6747,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Scenario\nAmazon Redshift cluster:\n- In a public subnet\n- Inside a custom VPC\n- Security group allows only self-referencing traffic\n- NACL is open\n\nAmazon QuickSight:\n- Enterprise edition\n- Runs in a second AWS account\n- In a public subnet\n- Inside a different custom VPC\n- Security group allows outbound traffic to Redshift\n\nRequirements\n\n- QuickSight must connect to Amazon Redshift\n- Dashboards must refresh by querying Redshift\n- Cross-account, cross-VPC connectivity\n\nRedshift + QuickSight connectivity = Security group inbound rule"
     },
     {
         "title": "Question 236",
@@ -6775,7 +6775,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Amazon S3 → CloudTrail → EventBridge → AWS Glue\nWorkflow starts immediately when the file is uploaded"
     },
     {
         "title": "Question 237",
@@ -6803,7 +6803,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Email notification = SNS so only C D possible\nS3 Event Notifications - for S3 than C is ans"
     },
     {
         "title": "Question 238",
@@ -6831,7 +6831,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Data quality issues in Glue + DynamicFrames → Define and enforce schema"
     },
     {
         "title": "Question 239",
@@ -6859,7 +6859,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Send Email notification means SNS so Only A and B Consider\n\nEventBridge + SNS (Best Practice)\nAWS Glue automatically emits job state change events to Amazon EventBridge"
     },
     {
         "title": "Question 240",
@@ -6887,7 +6887,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "SNS in all option\n\n\"EventBridge rule\" is more suitable so ignore option B & D\n\nFlow like : AWS Glue Job (FAILED)\n   → EventBridge Rule\n       → CloudWatch Metric\n           → CloudWatch Alarm\n               → SNS (Email\/SMS\/etc.)"
     },
     {
         "title": "Question 241",
@@ -6943,7 +6943,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "partition projection in Athena\n    ✔ Faster query performance\n    ✔ Automated partition management\n    ✔ No extra infrastructure"
     },
     {
         "title": "Question 245",
@@ -6971,7 +6971,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "✅ standard workflow in AWS Step Functions - long-running workflows (up to 1 year)\n\n❌ Express Step Functions -- Short-lived executions (max 5 minutes)\n❌ AWS Lambda + EventBridge -- More complex and error-prone\n❌ Amazon MWAA (Airflow) -- Designed for batch and scheduled workflows"
     },
     {
         "title": "Question 248",
@@ -6999,7 +6999,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Scenario\n500 GB\/day CSV data in Amazon S3\nSchemas already in AWS Glue Data Catalog\nNeed to convert CSV → Apache Parquet\nOutput stored in Amazon S3\n\nProcessing Requirements\nLong-running workflow\n15 GiB memory per process\nConcurrent processing (first two jobs)\nThird job must wait until first two complete\n\nGlue Workflow\n ├─ Glue Job A (CSV → Parquet)\n ├─ Glue Job B (CSV → Parquet)   [runs in parallel]\n └─ Glue Job C (Correlation)     [runs after A & B complete]"
     },
     {
         "title": "Question 249",
@@ -7027,7 +7027,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "For cross-account access, you always need two things:\nIdentity-based policy\n      Already done: Lambda execution role in Account B has permissions\nResource-based policy on the target resource\n      Still required: Kinesis data stream must explicitly trust the role from Account B\n\nAns : Add a resource-based policy to the data stream to allow read access for the cross-account Lambda execution role."
     },
     {
         "title": "Question 250",
@@ -7055,7 +7055,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Want partition Everyday means Partition Automation -> partition projection properties"
     },
     {
         "title": "Question 255",
@@ -7111,7 +7111,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Scenario\n\nAmazon DynamoDB table\nBillions of items\n\nTable keys:\nPartition key: RideID\nSort key: TripStartTime\n\nData includes:\nDriverID\nRiderID\nRideStatus\n\nRequirement\nDrivers must view their completed rides\nfor that Query need : DriverID, RiderID, RideStatus\n\nGlobal secondary index :\n      DriverID - partition key\n      RiderID - Sortkey"
     },
     {
         "title": "Question 258",
@@ -7139,7 +7139,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Scenario :-\nAWS Lambda functions triggered by Amazon S3 events\nFunctions:\n- Clean data\n- Start an AWS Glue workflow\n\nCurrent configuration:\n- 128 MB memory\n- 512 MB ephemeral storage\n- 15-second timeout\n- Functions do not fail, but:\n- CPU usage is ~100%\n- Performance is slow\n\nRequirement\n- Improve performance\n- Reduce total runtime\n- No functional errors\n- Least change, most effective\n\nIncreasing memory from 128 MB → 512 MB:\n- Gives ~4× more CPU\n- Faster execution\n\n❌ Increase number of retries -- Retries handle failures, not performance\n❌ Run Lambda in a VPC -- Not related to CPU bottleneck\n❌ Increase timeout to 30 seconds -- allow function run longer but not performance"
     },
     {
         "title": "Question 259",
@@ -7167,7 +7167,7 @@
             }
         ],
         "multi": false,
-        "overall_explanation": ""
+        "overall_explanation": "Issue is :\n- Delays in SNS notifications during high traffic\n- High value for glue.driver.BlockManager.disk.diskSpaceUsed_MB\n- This metric indicates the Glue driver is spilling data to disk because it is resource-constrained (memory\/disk pressure).\n\n❌ Increase the number of data processing units (DPUs) -- Is Good option But issue accure when"
     },
     {
         "title": "Question 260",
@@ -7200,7 +7200,7 @@
             }
         ],
         "multi": true,
-        "overall_explanation": ""
+        "overall_explanation": "A high-cardinality column (for example, order_id, transaction_id, or similar) ensures:\n      - Even data distribution across nodes\n      - Minimal data skew\n      - No data redistribution during joins, which is critical at this scale\n\nAmazon Redshift Advisor :\n      - Its analyze : analyzes : Query execution plans, Table sizes and usage patterns, Distribution styles and sort keys\n      - and Provide recommendation : Changing distribution styles, Adding or modifying sort keys\n\n❌ KEY distribution with a low-cardinality column - Causes data skew"
     },
     {
         "title": "Question 261",

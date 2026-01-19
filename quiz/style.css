@@ -104,7 +104,7 @@ button:hover {
 .solution-expl, .overall-expl {
 	margin-top: 8px;
 	color: #333;
-	white-space: pre-wrap;
+	white-space: pre-line;
 }
 .results {
 	display: grid;

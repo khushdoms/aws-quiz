@@ -269,7 +269,7 @@ function parseNewFormat(array $rawLines): array
     $questions = [];
 
     $current = null;
-    $mode = 'idle'; // idle|stem|options
+    $mode = 'idle'; // idle|stem|options|explain
     $currentOptionLetter = null;
     $currentOptionText = '';
     $lettersToIndex = [];
@@ -355,7 +355,24 @@ function parseNewFormat(array $rawLines): array
                     $current['options'][$idx]['is_correct'] = true;
                 }
             }
-            // Do not change mode; more lines may follow, but typically we end here
+            // Enter explanation capture mode; collect any lines after Suggested Answer
+            // (common pattern in the provided file uses lines starting with "=>")
+            $mode = 'explain';
+            continue;
+        }
+
+        // Explanation capture after Suggested Answer
+        if ($mode === 'explain') {
+            // Stop is handled by separator or new question at loop top
+            // Keep explanatory content (strip leading "=> " if present)
+            if ($trim === '') {
+                // preserve paragraph breaks
+                $current['overall_explanation'] .= ($current['overall_explanation'] === '' ? '' : "\n");
+            } else {
+                $lineText = rtrim($line);
+                $lineText = preg_replace('/^\s*=>\s?/', '', $lineText);
+                $current['overall_explanation'] .= ($current['overall_explanation'] === '' ? '' : "\n") . $lineText;
+            }
             continue;
         }
 
